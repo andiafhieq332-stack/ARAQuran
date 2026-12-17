@@ -1,0 +1,35 @@
+
+{
+  "app": {
+    "nama": "ARAQuran",
+    "nama_lengkap": "ARAQuran - Al-Qur'an Online",
+    "singkatan_dari": "Aiman Raziq Achmad",
+    "tagline": "Baca, Pahami, Amalkan",
+    "logo": "logo-araquran.png",
+    "versi": "1.0.0"
+  },
+  "hero": {
+    "judul": "Baca Al-Qur'an di ARAQuran.",
+    "deskripsi": "Dari Al-Fatihah sampai An-Nas, lengkap teks Arab, latin, dan terjemahan Bahasa Indonesia.",
+    "bismillah": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"
+  },
+  "statistik": [
+    { "angka": "114", "label": "Surah lengkap" },
+    { "angka": "30", "label": "Juz" },
+    { "angka": "6.236", "label": "Ayat" },
+    { "angka": "100%", "label": "Gratis" }
+  ],
+  "arti_nama": {
+    "aiman": "yang diberkahi dan penuh iman",
+    "raziq": "pemberi rezeki",
+    "achmad": "yang terpuji"
+  },
+  "surah_pilihan": [
+    { "nomor": 67, "nama": "Al-Mulk", "emoji": "🌙", "keterangan": "Sebelum tidur, 30 ayat" },
+    { "nomor": 18, "nama": "Al-Kahf", "emoji": "✨", "keterangan": "Hari Jumat, 110 ayat" },
+    { "nomor": 36, "nama": "Yasin", "emoji": "🤲", "keterangan": "Jantung Al-Qur'an, 83 ayat" },
+    { "nomor": 55, "nama": "Ar-Rahman", "emoji": "💚", "keterangan": "78 ayat" },
+    { "nomor": 56, "nama": "Al-Waqi'ah", "emoji": "🌅", "keterangan": "96 ayat" },
+    { "nomor": 112, "nama": "Al-Ikhlas", "emoji": "🛡️", "keterangan": "Setara sepertiga Al-Qur'an, 4 ayat" }
+  ]
+}

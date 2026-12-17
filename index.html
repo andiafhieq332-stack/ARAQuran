@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARAQuran - Al-Qur'an Online Al-Fatihah sampai An-Nas</title>
+<meta name="description" content="ARAQuran, baca Al-Qur'an 114 surah. Aiman Raziq Achmad. Baca, Pahami, Amalkan.">
+<link rel="icon" type="image/png" href="logo-araquran.png">
+<link rel="apple-touch-icon" href="logo-araquran.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b3d25">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ARAQuran">
+<meta property="og:title" content="ARAQuran - Aiman Raziq Achmad">
+<meta property="og:image" content="logo-araquran.png">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--hijau:#0b3d25;--hijau2:#0e6b3a;--emas:#c9a227;--cream:#fffaf0}
+body{font-family:'Plus Jakarta Sans',system-ui,Arial,sans-serif;color:#17231b;line-height:1.65;background:#fff}
+a{text-decoration:none;color:inherit}.wrap{max-width:1120px;margin:auto;padding:0 20px}
+.arab{font-family:'Amiri Quran',serif}
+header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid #e7eee8;z-index:50}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:10px 0}
+.logo{display:flex;align-items:center;gap:11px;color:var(--hijau);line-height:1.1}
+.logo img{width:52px;height:52px;border-radius:14px;object-fit:cover;border:2px solid var(--emas)}
+.logo b{font-size:25px}.logo b span{color:var(--emas)}
+.logo small{display:block;font-size:10px;letter-spacing:1.5px;color:#718076;font-weight:700}
+.menu{display:flex;gap:22px;font-weight:700;font-size:14px}
+.btn{display:inline-block;background:var(--hijau2);color:#fff;padding:13px 24px;border-radius:999px;font-weight:800;border:0;cursor:pointer;font-family:inherit}
+.btn-emas{background:var(--emas);color:#1d1600}.btn-outline{background:#fff;color:var(--hijau);border:2px solid #dfe8e0}
+section{padding:62px 0}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.08;color:var(--hijau)}h1 span,h2 span{color:var(--emas)}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.15;color:var(--hijau);margin-bottom:12px}
+.lead{font-size:18px;color:#4c5d51;max-width:640px}
+.pill{display:inline-block;background:#eaf6ee;color:var(--hijau2);padding:7px 13px;border-radius:999px;font-weight:800;font-size:13px;margin-bottom:14px}
+.hero{background:radial-gradient(circle at top right,#fff3cf,transparent 45%),linear-gradient(135deg,#eaf6ee,#fff 60%);padding:54px 0 42px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.logo-hero{width:110px;height:110px;border-radius:28px;object-fit:cover;border:3px solid var(--emas);margin-bottom:18px}
+.bismillah{font-size:clamp(34px,5vw,52px);color:var(--hijau);line-height:1.8}
+.phone{width:330px;max-width:100%;margin:auto;background:#111;border-radius:38px;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.25);transform:rotate(2deg)}
+.screen{background:var(--cream);border-radius:30px;min-height:620px;padding:22px 18px}
+.screen .arab{font-size:30px;text-align:center;color:var(--hijau);line-height:2}
+.mini{background:#fff;border:1px solid #eee3bd;border-radius:18px;padding:16px;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.stat{background:#fff;border:1px solid #e7eee8;border-radius:18px;padding:18px;text-align:center}.stat b{font-size:26px;color:var(--hijau)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;border:1px solid #e7eee8;border-radius:22px;padding:24px}.card .emoji{font-size:36px;margin-bottom:10px}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+.searchbar input{flex:1;min-width:220px;padding:15px 18px;border-radius:999px;border:2px solid #dfe8e0;font-size:15px;font-family:inherit}
+.filter{padding:11px 18px;border-radius:999px;border:2px solid #dfe8e0;background:#fff;font-weight:800;cursor:pointer;font-family:inherit}
+.filter.aktif{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+.surah-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.surah{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #e7eee8;border-radius:18px;padding:16px;cursor:pointer;text-align:left;width:100%;font-family:inherit}
+.surah:hover{border-color:var(--emas)}
+.nomor{width:46px;height:46px;flex:0 0 46px;background:var(--hijau);color:#fff;transform:rotate(45deg);border-radius:12px;display:flex;align-items:center;justify-content:center}
+.nomor span{transform:rotate(-45deg);font-weight:800}
+.nama-arab{margin-left:auto;font-size:26px;color:var(--hijau)}.surah small{color:#718076}
+.reader{background:var(--cream);border:1px solid #eee3bd;border-radius:28px;padding:30px;display:none;margin-top:30px}.reader.aktif{display:block}
+.ayat{padding:24px 0;border-bottom:1px dashed #e3d5a8}
+.ayat-arab{line-height:2.1;text-align:right;direction:rtl}
+.ayat-latin{color:var(--hijau2);font-style:italic;margin-top:10px}.ayat-arti{color:#3d4d42;margin-top:6px}
+.badge{display:inline-flex;width:34px;height:34px;border-radius:50%;background:#eaf6ee;color:var(--hijau2);align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.tools button{padding:10px 16px;border-radius:999px;border:1.5px solid #dfe8e0;background:#fff;font-weight:800;cursor:pointer;font-family:inherit}
+.dark{background:#101a13;color:#e8f0ea}.dark h2{color:#fff}.dark .card{background:#18241c;border-color:#26362b;color:#dbe7de}
+.cta{background:linear-gradient(135deg,var(--hijau),var(--hijau2));color:#fff;text-align:center;border-radius:30px;padding:46px 22px}.cta h2{color:#fff}
+.cta img{width:96px;height:96px;border-radius:24px;object-fit:cover;border:3px solid var(--emas)}
+footer{background:#07130c;color:#b9cec0;padding:42px 0 90px;font-size:14px}
+.footer-logo{display:flex;align-items:center;gap:12px;color:#fff}
+.footer-logo img{width:58px;height:58px;border-radius:16px;object-fit:cover;border:2px solid var(--emas)}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;display:flex;gap:10px;z-index:60}
+.sticky a{flex:1;text-align:center;padding:15px;border-radius:999px;font-weight:800}
+.sticky .a{background:var(--hijau2);color:#fff}.sticky .b{background:var(--emas);color:#1d1600}
+.loading{text-align:center;padding:40px;color:#718076;font-weight:700}
+@media(max-width:860px){.menu{display:none}.hero-grid{grid-template-columns:1fr}.surah-grid{grid-template-columns:1fr 1fr}.grid3,.grid4{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.surah-grid,.grid3,.grid4{grid-template-columns:1fr}section{padding:44px 0}.reader{padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="#" class="logo"><img data-logo src="logo-araquran.png" alt="ARAQuran"><span><b>ARA<span>Quran</span></b><small>AIMAN RAZIQ ACHMAD</small></span></a>
+  <nav class="menu"><a href="#surah">114 Surah</a><a href="#fitur">Fitur</a><a href="#juz">Juz 1-30</a><a href="#pilihan">Surah Pilihan</a></nav>
+  <a href="#surah" class="btn">📖 Mulai Baca</a>
+</div></header>
+
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <img id="logoHero" data-logo class="logo-hero" src="logo-araquran.png" alt="ARAQuran"><br>
+    <span class="pill">🕌 <span id="namaApp">ARAQuran</span> • 114 Surah • 30 Juz • 6.236 Ayat</span>
+    <div id="bismillah" class="bismillah arab">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <h1 id="judulHero">Baca Al-Qur'an di ARAQuran.</h1>
+    <p id="deskripsiHero" class="lead" style="margin:16px 0 10px">Dari Al-Fatihah sampai An-Nas, lengkap teks Arab, latin, dan terjemahan Bahasa Indonesia.</p>
+    <p style="color:#718076;font-weight:700;margin-bottom:24px">ARA = <span id="singkatanDari">Aiman Raziq Achmad</span><br><small id="taglineApp">Baca, Pahami, Amalkan</small></p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <button class="btn" onclick="bukaSurah(1)">Baca Al-Fatihah</button>
+      <a href="#surah" class="btn btn-outline">Lihat 114 Surah</a>
+      <button id="btnInstall" class="btn btn-emas" onclick="installARAQuran()" style="display:none">📱 Install ARAQuran</button>
+    </div>
+    <div id="statistik" class="stats"></div>
+  </div>
+  <div class="phone"><div class="screen">
+    <div style="display:flex;align-items:center;gap:10px">
+      <img data-logo src="logo-araquran.png" alt="ARAQuran" style="width:48px;height:48px;border-radius:13px;object-fit:cover;border:2px solid #c9a227">
+      <div style="line-height:1.1"><b style="color:#0b3d25;font-size:20px">ARA<span style="color:#c9a227">Quran</span></b><br><small style="color:#718076;font-weight:700;font-size:9px">AIMAN RAZIQ ACHMAD</small></div>
+      <span style="margin-left:auto">🌙</span>
+    </div>
+    <p style="font-size:13px;color:#718076;margin-top:18px">Assalamualaikum, lanjutkan bacaanmu</p>
+    <b>Al-Kahf • Ayat 1-10</b>
+    <div class="arab" style="margin-top:10px">الْحَمْدُ لِلَّهِ الَّذِي أَنزَلَ عَلَىٰ عَبْدِهِ الْكِتَابَ</div>
+    <div class="mini"><b>📖 Surah Pilihan Hari Ini</b><p style="font-size:14px;color:#4c5d51">Al-Mulk, Ar-Rahman, Al-Waqi'ah, Yasin, Al-Kahf</p>
+    <button class="btn btn-emas" style="width:100%;margin-top:12px" onclick="bukaSurah(67)">Baca Al-Mulk</button></div>
+    <div class="mini" style="display:flex;justify-content:space-between;text-align:center;font-size:12px;font-weight:800"><div>📖<br>Baca</div><div>🎧<br>Audio</div><div>🔖<br>Bookmark</div><div>🤲<br>Doa</div></div>
+  </div></div>
+</div></section>
+
+<section id="fitur"><div class="wrap">
+  <span class="pill">FITUR ARAQURAN</span><h2>Dibuat biar <span>istiqamah baca tiap hari.</span></h2>
+  <div class="grid4" style="margin-top:26px">
+    <div class="card"><div class="emoji">📖</div><h3>114 Surah Lengkap</h3><p>Al-Fatihah sampai An-Nas.</p></div>
+    <div class="card"><div class="emoji">🇮🇩</div><h3>Terjemahan Indonesia</h3><p>Kemenag RI plus latin.</p></div>
+    <div class="card"><div class="emoji">🔍</div><h3>Cari Cepat</h3><p>Ketik Yasin, Kahf, atau 114.</p></div>
+    <div class="card"><div class="emoji">🔖</div><h3>Terakhir Dibaca</h3><p>Tersimpan otomatis di HP.</p></div>
+  </div>
+</div></section>
+
+<section id="surah" style="background:#f4f6f4"><div class="wrap">
+  <span class="pill">DAFTAR SURAH</span><h2>Al-Fatihah <span>sampai An-Nas</span></h2>
+  <div class="searchbar">
+    <input id="cari" type="search" placeholder="🔍 Cari surah..." oninput="tampilSurah()">
+    <button class="filter aktif" onclick="setFilter('semua',this)">Semua</button>
+    <button class="filter" onclick="setFilter('Makkiyah',this)">Makkiyah</button>
+    <button class="filter" onclick="setFilter('Madaniyah',this)">Madaniyah</button>
+  </div>
+  <div id="daftarSurah" class="surah-grid"><div class="loading">Memuat 114 surah...</div></div>
+  <p id="infoSurah" style="text-align:center;color:#718076;margin-top:18px;font-weight:700"></p>
+  <div id="reader" class="reader">
+    <div style="text-align:center">
+      <img data-logo src="logo-araquran.png" alt="ARAQuran" style="width:72px;height:72px;border-radius:18px;object-fit:cover;border:2px solid #c9a227">
+      <div id="rArab" class="arab" style="font-size:52px;color:#0b3d25"></div>
+      <h2 id="rNama" style="margin:0"></h2><p id="rInfo" style="color:#718076"></p>
+      <div id="rBismillah" class="arab" style="font-size:34px;margin-top:14px;color:#0b3d25">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    </div>
+    <div class="tools">
+      <button onclick="ubahUkuran(2)">A+ Perbesar</button><button onclick="ubahUkuran(-2)">A- Perkecil</button>
+      <button onclick="toggleLatin()" id="btnLatin">Sembunyikan Latin</button>
+      <button onclick="toggleArti()" id="btnArti">Sembunyikan Arti</button>
+      <button onclick="surahSebelum()">⬅ Sebelumnya</button><button onclick="surahBerikut()">Berikutnya ➡</button>
+    </div>
+    <div id="isiAyat"></div>
+  </div>
+</div></section>
+
+<section id="juz"><div class="wrap">
+  <span class="pill">TARGET KHATAM</span><h2>30 Juz, <span>satu juz sehari.</span></h2>
+  <div id="daftarJuz" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px;margin-top:26px"></div>
+</div></section>
+
+<section id="pilihan" class="dark"><div class="wrap">
+  <span class="pill" style="background:#f3d27a;color:#1d1600">SURAH PILIHAN</span>
+  <h2>Yang sering dibaca <span style="color:#f3d27a">tiap hari</span></h2>
+  <div id="surahPilihan" class="grid3" style="margin-top:26px"></div>
+</div></section>
+
+<section><div class="wrap"><div class="cta">
+  <img data-logo src="logo-araquran.png" alt="ARAQuran">
+  <div class="arab" style="font-size:38px;margin-top:16px">خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ</div>
+  <h2>Sebaik-baik kalian adalah yang belajar Al-Qur'an dan mengajarkannya.</h2>
+  <p>HR. Bukhari • ARAQuran, Baca, Pahami, Amalkan</p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px">
+    <button class="btn btn-emas" onclick="bukaSurah(1)">📖 Mulai dari Al-Fatihah</button>
+    <button class="btn" style="background:#fff;color:#0b3d25" onclick="lanjutBaca()">🔖 Lanjut Bacaan Terakhir</button>
+  </div>
+</div></div></section>
+
+<footer><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px">
+  <div><div class="footer-logo"><img data-logo src="logo-araquran.png" alt="ARAQuran"><div><b style="font-size:24px">ARA<span style="color:#c9a227">Quran</span></b><br><small>AIMAN RAZIQ ACHMAD</small></div></div>
+  <p style="margin-top:14px">Data ayat dari equran.id, terjemahan Kemenag RI.</p></div>
+  <div><b style="color:#fff">Tentang ARA</b><p id="artiNama" style="margin-top:10px">Aiman, yang diberkahi. Raziq, pemberi rezeki. Achmad, yang terpuji.</p></div>
+</div>
+<div class="wrap" style="border-top:1px solid #1d2f23;margin-top:28px;padding-top:18px;text-align:center">© 2026 ARAQuran, Aiman Raziq Achmad.</div>
+</footer>
+
+<div class="sticky"><a class="a" href="#surah">📖 114 Surah</a><a class="b" href="#" onclick="lanjutBaca();return false">🔖 Lanjut Baca</a></div>
+
+<script>
+let DATA_ARA=null, DAFTAR=[], filterAktif='semua', surahAktif=1, ukuranArab=38, tampilLatin=true, tampilArti=true;
+const API_SURAH='https://equran.id/api/v2/surat';
+
+// 1. SAMBUNG KE data.json
+fetch('./data.json').then(r=>r.json()).then(data=>{
+  DATA_ARA=data;
+  document.title=data.app.nama_lengkap+' Al-Fatihah sampai An-Nas';
+  document.getElementById('namaApp').innerText=data.app.nama;
+  document.getElementById('bismillah').innerText=data.hero.bismillah;
+  document.getElementById('judulHero').innerText=data.hero.judul;
+  document.getElementById('deskripsiHero').innerText=data.hero.deskripsi;
+  document.getElementById('singkatanDari').innerText=data.app.singkatan_dari;
+  document.getElementById('taglineApp').innerText=data.app.tagline;
+  document.querySelectorAll('[data-logo]').forEach(img=>img.src=data.app.logo);
+  document.getElementById('statistik').innerHTML=data.statistik.map(s=>'<div class="stat"><b>'+s.angka+'</b><br><small>'+s.label+'</small></div>').join('');
+  document.getElementById('surahPilihan').innerHTML=data.surah_pilihan.map(s=>'<div class="card"><div class="emoji">'+s.emoji+'</div><h3>'+s.nama+' ('+s.nomor+')</h3><p>'+s.keterangan+'</p><button class="btn btn-emas" style="margin-top:14px" onclick="bukaSurah('+s.nomor+')">Baca</button></div>').join('');
+  document.getElementById('artiNama').innerText='Aiman, '+data.arti_nama.aiman+'. Raziq, '+data.arti_nama.raziq+'. Achmad, '+data.arti_nama.achmad+'.';
+  console.log('ARAQuran data.json nyambung');
+}).catch(e=>console.log('data.json belum nyambung',e));
+
+// 2. DAFTAR 114 SURAH DARI API JSON
+async function muatDaftar(){
+  try{
+    const r=await fetch(API_SURAH); const j=await r.json(); DAFTAR=j.data;
+    tampilSurah(); buatJuz();
+  }catch(e){document.getElementById('daftarSurah').innerHTML='<div class="loading">Gagal memuat, cek internet lalu refresh.</div>'}
+}
+function setFilter(f,el){filterAktif=f;document.querySelectorAll('.filter').forEach(b=>b.classList.remove('aktif'));el.classList.add('aktif');tampilSurah()}
+function tampilSurah(){
+  const q=(document.getElementById('cari').value||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const hasil=DAFTAR.filter(s=>(filterAktif==='semua'||s.tempatTurun===filterAktif)&&(s.nomor+s.namaLatin+s.arti).toLowerCase().replace(/[^a-z0-9]/g,'').includes(q));
+  document.getElementById('daftarSurah').innerHTML=hasil.map(s=>'<button class="surah" onclick="bukaSurah('+s.nomor+')"><span class="nomor"><span>'+s.nomor+'</span></span><span><b>'+s.namaLatin+'</b><br><small>'+s.arti+' • '+s.jumlahAyat+' ayat • '+s.tempatTurun+'</small></span><span class="nama-arab arab">'+s.nama+'</span></button>').join('');
+  document.getElementById('infoSurah').innerText='ARAQuran menampilkan '+hasil.length+' dari 114 surah';
+}
+async function bukaSurah(nomor){
+  surahAktif=nomor; localStorage.setItem('araquran_terakhir',nomor);
+  const reader=document.getElementById('reader'); reader.classList.add('aktif');
+  document.getElementById('isiAyat').innerHTML='<div class="loading">Memuat ayat...</div>';
+  reader.scrollIntoView({behavior:'smooth'});
+  try{
+    const r=await fetch(API_SURAH+'/'+nomor); const j=await r.json(), d=j.data;
+    document.getElementById('rArab').innerText=d.nama;
+    document.getElementById('rNama').innerText=d.nomor+'. Surah '+d.namaLatin;
+    document.getElementById('rInfo').innerText=d.arti+' • '+d.jumlahAyat+' ayat • '+d.tempatTurun;
+    document.getElementById('rBismillah').style.display=(nomor===1||nomor===9)?'none':'block';
+    document.getElementById('isiAyat').innerHTML=d.ayat.map(a=>'<div class="ayat"><span class="badge">'+a.nomorAyat+'</span><div class="ayat-arab arab" style="font-size:'+ukuranArab+'px">'+a.teksArab+'</div><div class="ayat-latin" style="display:'+(tampilLatin?'block':'none')+'">'+a.teksLatin+'</div><div class="ayat-arti" style="display:'+(tampilArti?'block':'none')+'">'+a.teksIndonesia+'</div></div>').join('');
+  }catch(e){document.getElementById('isiAyat').innerHTML='<div class="loading">Gagal memuat ayat, cek internet.</div>'}
+}
+function buatJuz(){
+  const awal=[1,2,2,3,4,4,5,6,7,8,9,11,12,15,17,18,21,23,25,27,29,33,36,39,41,46,51,58,67,78];
+  document.getElementById('daftarJuz').innerHTML=awal.map((s,i)=>'<button class="card" style="padding:16px;text-align:center;cursor:pointer;font-family:inherit" onclick="bukaSurah('+s+')"><b style="font-size:20px;color:#0b3d25">Juz '+(i+1)+'</b><br><small>'+(DAFTAR[s-1]?DAFTAR[s-1].namaLatin:'')+'</small></button>').join('');
+}
+function surahBerikut(){if(surahAktif<114)bukaSurah(surahAktif+1)}
+function surahSebelum(){if(surahAktif>1)bukaSurah(surahAktif-1)}
+function lanjutBaca(){bukaSurah(parseInt(localStorage.getItem('araquran_terakhir')||'1'))}
+function ubahUkuran(n){ukuranArab=Math.min(56,Math.max(24,ukuranArab+n));document.querySelectorAll('.ayat-arab').forEach(e=>e.style.fontSize=ukuranArab+'px')}
+function toggleLatin(){tampilLatin=!tampilLatin;document.querySelectorAll('.ayat-latin').forEach(e=>e.style.display=tampilLatin?'block':'none')}
+function toggleArti(){tampilArti=!tampilArti;document.querySelectorAll('.ayat-arti').forEach(e=>e.style.display=tampilArti?'block':'none')}
+muatDaftar();
+
+// 3. SAMBUNG KE sw.js + INSTALL
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg=>console.log('ARAQuran SW aktif:',reg.scope))
+      .catch(err=>console.log('ARAQuran SW gagal:',err));
+  });
+}
+let promptInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault(); promptInstall=e;
+  document.getElementById('btnInstall').style.display='inline-block';
+});
+async function installARAQuran(){
+  if(!promptInstall){alert('Klik titik 3 di Chrome, pilih Install aplikasi. Di iPhone Safari: Share, Tambahkan ke Layar Utama.');return}
+  promptInstall.prompt(); await promptInstall.userChoice; promptInstall=null;
+}
+</script>
+</body>
+</html>
